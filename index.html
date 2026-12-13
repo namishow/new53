@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日本史探究 小テスト：桂園時代・韓国併合</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'M PLUS Rounded 1c', sans-serif;
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 45%, #4c1d95 100%);
+            min-height: 100vh;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+    </style>
+</head>
+<body class="text-gray-800 flex flex-col justify-between min-h-screen p-3 md:p-6">
+
+    <!-- Header -->
+    <header class="max-w-3xl mx-auto w-full text-center my-3">
+        <div class="inline-flex items-center gap-1.5 bg-amber-300 text-slate-950 text-xs font-extrabold px-3 py-1 rounded-full mb-2 shadow">
+            <i class="fa-solid fa-landmark"></i> 高校日本史探究 プリントNo.53 完全網羅
+        </div>
+        <h1 class="text-2xl md:text-3xl font-extrabold text-white tracking-wide flex items-center justify-center gap-2">
+            <span>桂園時代・韓国併合マスタークイズ</span>
+        </h1>
+        <p class="text-purple-100 text-xs md:text-sm mt-1">第1次西園寺内閣・第2次桂内閣・満洲経営・日米摩擦と日露協約・韓国併合と朝鮮総督府まで完全攻略！</p>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-2xl mx-auto w-full flex-grow flex items-center justify-center">
+
+        <!-- START SCREEN -->
+        <div id="start-screen" class="glass-card rounded-3xl p-6 md:p-8 shadow-2xl w-full text-center transition-all duration-300">
+            <div class="text-5xl text-indigo-900 mb-3 flex justify-center gap-3">
+                <i class="fa-solid fa-scale-balanced"></i><i class="fa-solid fa-train"></i>
+            </div>
+            <h2 class="text-2xl font-black text-gray-800 mb-2">桂園時代・韓国併合 全22問マスタークイズ</h2>
+            <p class="text-gray-600 text-xs md:text-sm mb-5 leading-relaxed">
+                プリントNo.53の全範囲（桂園時代の政権交代・鉄道国有法・帝国国防方針・戊申詔書・大逆事件・工場法・満洲経営と日米摩擦・日露協約・第1次〜第3次日韓協約と韓国併合・朝鮮総督府の統治）を徹底網羅した4択小テストです。<br>
+                条約史料・グラフ（日本人地主の急増）・人物・年代順まで完全収録！
+            </p>
+
+            <div class="bg-indigo-50/90 rounded-2xl p-4 mb-6 text-left border border-indigo-200">
+                <h3 class="font-bold text-indigo-900 text-xs md:text-sm mb-2 flex items-center gap-1.5">
+                    <i class="fa-solid fa-star text-amber-500"></i> このクイズの特徴
+                </h3>
+                <ul class="text-xs text-indigo-950 space-y-1.5">
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> Web Audio APIによる正解・不正解のBGM効果音付き（消音切替可）</li>
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> <b>出題順・正解の選択肢番号（1〜4番）は毎回完全ランダムシャッフル！</b></li>
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> 試験後に復習できる「プリント53要点まとめ」カード付き</li>
+                </ul>
+            </div>
+
+            <button onclick="startQuiz()" class="pulse-animation w-full bg-gradient-to-r from-indigo-800 to-purple-800 hover:from-indigo-700 hover:to-purple-700 text-white font-black text-lg py-3.5 px-8 rounded-2xl shadow-lg hover:shadow-purple-500/40 transition-all flex items-center justify-center gap-2">
+                <i class="fa-solid fa-play"></i> テストを開始する！
+            </button>
+        </div>
+
+        <!-- QUIZ SCREEN -->
+        <div id="quiz-screen" class="glass-card rounded-3xl p-5 md:p-7 shadow-2xl w-full hidden transition-all duration-300">
+            <!-- Progress & Stats -->
+            <div class="flex justify-between items-center mb-3 pb-3 border-b border-gray-200">
+                <div class="flex items-center gap-2">
+                    <span id="question-number" class="bg-indigo-800 text-white text-xs font-bold px-3 py-1 rounded-full">Q.1 / 22</span>
+                    <span id="combo-badge" class="hidden bg-rose-600 text-white text-xs font-bold px-2 py-0.5 rounded-full animate-bounce">
+                        <i class="fa-solid fa-fire"></i> <span id="combo-count">0</span> コンボ!
+                    </span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button id="sound-toggle-btn" onclick="toggleSound()" title="効果音オン/オフ" class="text-gray-500 hover:text-indigo-800 text-sm px-2 py-1 rounded-lg bg-gray-100">
+                        <i id="sound-icon" class="fa-solid fa-volume-high"></i>
+                    </button>
+                    <div class="text-sm font-bold text-gray-600">
+                        スコア: <span id="current-score" class="text-indigo-800 font-black text-lg">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full bg-gray-200 rounded-full h-2 mb-5 overflow-hidden">
+                <div id="progress-bar" class="bg-indigo-700 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+
+            <!-- Question Text -->
+            <div class="mb-5">
+                <span id="question-category" class="text-xs font-bold text-indigo-800 tracking-wider uppercase">桂園時代・韓国併合 (No.53)</span>
+                <h3 id="question-text" class="text-base md:text-lg font-bold text-gray-800 mt-1 leading-snug whitespace-pre-line">
+                    問題文がここに入ります。
+                </h3>
+            </div>
+
+            <!-- Options -->
+            <div id="options-container" class="space-y-2.5 mb-5">
+                <!-- Option buttons generated by JS -->
+            </div>
+
+            <!-- Feedback Area (Explanation) -->
+            <div id="explanation-card" class="hidden bg-slate-800 text-white rounded-2xl p-4 mb-4 border border-slate-700">
+                <div class="flex items-center gap-2 mb-1">
+                    <span id="result-icon" class="text-xl"></span>
+                    <h4 id="result-text" class="font-extrabold text-sm md:text-base">正解！</h4>
+                </div>
+                <p id="explanation-text" class="text-xs md:text-sm text-slate-300 leading-relaxed">
+                    解説文がここに入ります。
+                </p>
+            </div>
+
+            <!-- Next Button -->
+            <button id="next-btn" onclick="nextQuestion()" class="hidden w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 px-6 rounded-xl shadow transition-all flex items-center justify-center gap-2">
+                次へ進む <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <!-- RESULT SCREEN -->
+        <div id="result-screen" class="glass-card rounded-3xl p-6 md:p-8 shadow-2xl w-full text-center hidden transition-all duration-300">
+            <div id="result-badge" class="inline-block p-4 rounded-full bg-indigo-100 text-indigo-700 text-4xl mb-3 shadow-inner">
+                <i class="fa-solid fa-trophy"></i>
+            </div>
+            <h2 class="text-2xl font-black text-gray-800 mb-1">テスト結果</h2>
+            <p id="result-rank" class="text-xs md:text-sm font-bold text-indigo-800 mb-4">ランク判定中...</p>
+
+            <div class="bg-indigo-50/90 rounded-2xl p-5 mb-5 border border-indigo-200">
+                <div class="text-xs text-indigo-900 font-bold uppercase tracking-wider mb-1">最終スコア</div>
+                <div class="text-4xl md:text-5xl font-black text-indigo-950 mb-1">
+                    <span id="final-score">0</span> <span class="text-base font-normal text-indigo-900">/ 100 点</span>
+                </div>
+                <p id="correct-count-text" class="text-xs text-indigo-950">22問中 0問 正解</p>
+            </div>
+
+            <div id="result-comment" class="bg-white p-4 rounded-xl border border-gray-200 text-xs md:text-sm text-gray-700 mb-5 text-left leading-relaxed">
+                コメント
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5">
+                <button onclick="startQuiz()" class="flex-1 bg-indigo-800 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-xl shadow transition-all flex items-center justify-center gap-2 text-sm">
+                    <i class="fa-solid fa-rotate-right"></i> もう一度挑戦
+                </button>
+                <button onclick="toggleMnemonicsModal()" class="flex-1 bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 px-4 rounded-xl shadow transition-all flex items-center justify-center gap-2 text-sm">
+                    <i class="fa-solid fa-lightbulb"></i> プリント53要点まとめ
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-3xl mx-auto w-full text-center mt-4 text-purple-100/80 text-xs">
+        高校日本史探究 授業プリントNo.53「桂園時代・韓国併合」対応クイズアプリ
+    </footer>
+
+    <!-- Mnemonics Modal (暗記ポイント) -->
+    <div id="mnemonics-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl relative max-h-[85vh] overflow-y-auto">
+            <button onclick="toggleMnemonicsModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="text-lg font-black text-gray-800 mb-1 flex items-center gap-2">
+                <i class="fa-solid fa-key text-indigo-800"></i> 桂園時代・韓国併合（プリントNo.53）要点まとめ
+            </h3>
+            <p class="text-xs text-gray-500 mb-4">桂・さ・桂・さ・桂の政権交代、満洲経営、韓国併合までの条約史料を整理しよう！</p>
+
+            <div class="space-y-2.5 text-xs text-gray-700">
+                <div class="p-3 bg-indigo-50 rounded-xl border border-indigo-200">
+                    <span class="font-bold text-indigo-900 block mb-1">🏛️ 1. 桂園時代（1901〜1913年：桂・さ・桂・さ・桂）</span>
+                    <ul class="list-disc list-inside space-y-1 text-indigo-950">
+                        <li><b>第1次西園寺公望内閣（1906〜1908）</b>：立憲政友会総裁。<b>鉄道国有法（1906）</b>で主要私鉄17社を買収。内閣不関与で<b>帝国国防方針（1907）</b>策定（陸軍25個師団・海軍8・8艦隊計画、仮想敵国＝露・米・仏）。<b>日本社会党（1906〜1907）</b>の結成を容認するも翌年結社禁止。</li>
+                        <li><b>第2次桂太郎内閣（1908〜1911）</b>：<b>戊申詔書（1908）</b>発布・<b>地方改良運動</b>（町村統合・神社合祀・青年団組織化）。<b>大逆事件（1910）</b>で幸徳秋水ら12名処刑。<b>韓国併合（1910）</b>。日本初の労働者保護法である<b>工場法公布（1911／施行1916）</b>。</li>
+                    </ul>
+                </div>
+                <div class="p-3 bg-purple-50 rounded-xl border border-purple-200">
+                    <span class="font-bold text-purple-900 block mb-1">🚂 2. 満洲経営と戦後の国際関係（日米悪化・日露接近）</span>
+                    <ul class="list-disc list-inside space-y-1 text-purple-950">
+                        <li><b>満洲経営（1906）</b>：旅順・大連の関東州を統治する<b>関東都督府</b>と、半官半民の<b>南満洲鉄道株式会社（満鉄）</b>を設立（初代総裁：<b>後藤新平</b>）。</li>
+                        <li><b>日米関係の悪化</b>：<b>桂・ハリマン覚書（1905）</b>（満鉄日米共同経営案）を小村寿太郎の反対で日本から破棄。アメリカ国務長官ノックスの<b>満洲鉄道中立化案（1909）</b>を日露が拒否（1910）。またカリフォルニア州で<b>日本人学童排斥事件・日本人移民排斥（1906）</b>が発生。</li>
+                        <li><b>日露の接近</b>：<b>第1次（1907）〜第4次（1916）日露協約</b>を結び、満洲・内蒙古における日露の勢力範囲を画定。</li>
+                    </ul>
+                </div>
+                <div class="p-3 bg-rose-50 rounded-xl border border-rose-200">
+                    <span class="font-bold text-rose-900 block mb-1">🌏 3. 韓国併合の過程（1904〜1910年）と朝鮮総督府の統治</span>
+                    <ul class="list-disc list-inside space-y-1 text-rose-950">
+                        <li><b>日韓議定書（1904.2）</b>：韓国内での日本軍の軍事行動の自由・軍用地の収用権。</li>
+                        <li><b>第1次日韓協約（1904.8）</b>：日本政府推薦の<b>財政顧問（目賀田種太郎）</b>・<b>外交顧問（スティーブンス）</b>の傭聘。</li>
+                        <li><b>第2次日韓協約（1905.11・韓国保護条約）</b>：韓国の<b>外交権接収</b>、京城に<b>統監府</b>設置（初代統監：<b>伊藤博文</b>）。事前に米（<b>桂・タフト協定</b>）、英（<b>第2次日英同盟協約</b>）、露（<b>ポーツマス条約</b>）の承認を獲得。</li>
+                        <li><b>第3次日韓協約（1907.7）</b>：<b>ハーグ密使事件（1907.6）</b>を機に高宗を退位させ、韓国の<b>内政権掌握</b>・軍隊解散 → <b>義兵運動</b>の激化。</li>
+                        <li><b>韓国併合条約（1910.8）</b>：伊藤博文ハルビン暗殺（1909.10・<b>安重根</b>）の後、韓国を併合して「朝鮮」と改称し、<b>朝鮮総督府</b>設置（初代総督：<b>寺内正毅</b>、陸海軍大将を任命・天皇直属・<b>憲兵政治〔武断政治〕</b>）。<b>土地調査事業（1910〜18）</b>と<b>東洋拓殖会社（1908）</b>を通じて日本人地主の所有地が激増した。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <button onclick="toggleMnemonicsModal()" class="w-full mt-5 bg-slate-800 text-white font-bold py-2.5 rounded-xl text-sm">
+                閉じる
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript Sound & Quiz Logic -->
+    <script>
+        // ==========================================
+        // Web Audio API Sound Effects Synthesizer
+        // ==========================================
+        class SoundManager {
+            constructor() {
+                this.ctx = null;
+                this.enabled = true;
+            }
+            init() {
+                try {
+                    if (!this.ctx) {
+                        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                        if (AudioCtx) {
+                            this.ctx = new AudioCtx();
+                        }
+                    }
+                    if (this.ctx && this.ctx.state === 'suspended') {
+                        this.ctx.resume();
+                    }
+                } catch (e) {
+                    console.warn('Web Audio API init skipped:', e);
+                }
+            }
+            playTone(freq, type, startTime, duration, volume = 0.2) {
+                if (!this.enabled || !this.ctx) return;
+                try {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = type;
+                    osc.frequency.setValueAtTime(freq, startTime);
+                    gain.gain.setValueAtTime(volume, startTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(startTime);
+                    osc.stop(startTime + duration);
+                } catch (e) {
+                    console.warn('Audio playback error:', e);
+                }
+            }
+            playCorrect() {
+                this.init();
+                if (!this.enabled || !this.ctx) return;
+                const now = this.ctx.currentTime;
+                // ピンポン♪（明るく爽やかな2音和音）
+                this.playTone(659.25, 'sine', now, 0.16, 0.25);        // E5
+                this.playTone(880.00, 'sine', now + 0.13, 0.35, 0.28); // A5
+                this.playTone(1318.5, 'triangle', now + 0.13, 0.35, 0.12); // E6
+            }
+            playWrong() {
+                this.init();
+                if (!this.enabled || !this.ctx) return;
+                const now = this.ctx.currentTime;
+                // ブブー（低音の不協和音）
+                this.playTone(146.83, 'sawtooth', now, 0.22, 0.2);        // D3
+                this.playTone(138.59, 'sawtooth', now + 0.18, 0.32, 0.2); // C#3
+            }
+            playFinish() {
+                this.init();
+                if (!this.enabled || !this.ctx) return;
+                const now = this.ctx.currentTime;
+                // ファンファーレ♪
+                const notes = [523.25, 659.25, 783.99, 1046.50];
+                notes.forEach((n, i) => {
+                    this.playTone(n, 'triangle', now + i * 0.12, 0.35, 0.22);
+                });
+            }
+        }
+
+        const sound = new SoundManager();
+
+        function toggleSound() {
+            sound.enabled = !sound.enabled;
+            const icon = document.getElementById('sound-icon');
+            if (sound.enabled) {
+                sound.init();
+                icon.className = 'fa-solid fa-volume-high text-indigo-800';
+            } else {
+                icon.className = 'fa-solid fa-volume-xmark text-gray-400';
+            }
+        }
+
+        // ==========================================
+        // Master Quiz Data (22 Questions - Sheet No.53)
+        // ==========================================
+        const rawQuizData = [
+            {
+                category: "1. 桂園時代の政権交代（1901〜1913年） (No.53)",
+                question: "1901年の第1次桂太郎内閣から1913年の第3次桂太郎内閣まで、藩閥勢力を代表する桂太郎と、立憲政友会総裁の西園寺公望が交互に内閣を組織した時代を「桂園時代」という。その5代の内閣の順番として正しいものはどれか？",
+                correctAnswer: "第1次桂 → 第1次西園寺 → 第2次桂 → 第2次西園寺 → 第3次桂",
+                dummyAnswers: [
+                    "第1次西園寺 → 第1次桂 → 第2次西園寺 → 第2次桂 → 第3次西園寺",
+                    "第1次桂 → 第2次桂 → 第1次西園寺 → 第2次西園寺 → 第3次桂",
+                    "第1次西園寺 → 第2次西園寺 → 第1次桂 → 第2次桂 → 第3次桂"
+                ],
+                explanation: "プリントにある通り「か・さ・か・さ・か（桂→西園寺→桂→西園寺→桂）」の順に交互に政権を担当しました！"
+            },
+            {
+                category: "2. 第1次西園寺公望内閣の政策（1906〜1908年） (No.53)",
+                question: "1906年に成立した第1次西園寺公望内閣のもとで実施された政策・出来事に関する説明として、誤っているものはどれか？",
+                correctAnswer: "全国すべての私鉄・市電を廃止して馬車鉄道に戻す「鉄道民営化法」を制定した。",
+                dummyAnswers: [
+                    "軍事輸送の効率化や産業発展を目的に「鉄道国有法（1906）」を制定し、主要私鉄17社を買収した。",
+                    "1907年に戦後恐慌が発生し、不況対策と戦後の軍備拡張の両立に苦慮した。",
+                    "日本社会党（1906年結成）の結社を当初認めたが、翌1907年に危険思想として結社を禁止した。"
+                ],
+                explanation: "1906年の「鉄道国有法」により、日本鉄道など主要な私鉄17社が買収・国有化されました！"
+            },
+            {
+                category: "3. 帝国国防方針（1907年）の策定 (No.53)",
+                question: "1907年（明治40年）に元帥府・参謀本部・海軍軍令部が策定し、天皇が裁可した「帝国国防方針」の特徴と目標兵力として正しいものはどれか？",
+                correctAnswer: "内閣（文民政府）が関与しないまま統帥部主導で決定され、平時25個師団（戦時50個師団）の陸軍と、戦艦8隻・装甲巡洋艦8隻の「八・八艦隊」計画が定められた。",
+                dummyAnswers: [
+                    "衆議院の予算先議権に基づいて帝国議会が作成し、軍縮のために陸軍を4個師団削減した。",
+                    "アメリカを唯一の仮想敵国とし、陸軍の廃止と航空自衛隊の創設を定めた。",
+                    "日英同盟の破棄を前提として、全軍を朝鮮半島から撤退させる方針を定めた。"
+                ],
+                explanation: "1907年の「帝国国防方針」は内閣の関与なしに統帥権の独立のもとで策定され、陸軍25個師団・海軍八・八艦隊という巨額の軍拡目標が掲げられました！"
+            },
+            {
+                category: "4. 第2次桂太郎内閣の内政（1908〜1911年） (No.53)",
+                question: "1908年10月、戦後経営における勤倹貯蓄・忠君愛国・国民道徳の強化を説いて第2次桂太郎内閣が発布した詔書と、それと並行して内務省が推進した農村再編運動の組み合わせとして正しいものはどれか？",
+                correctAnswer: "詔書：戊申詔書（ぼしんしょうしょ） ／ 運動：地方改良運動",
+                dummyAnswers: [
+                    "詔書：教育勅語 ／ 運動：自由民権運動",
+                    "詔書：大教宣布の詔 ／ 運動：文明開化運動",
+                    "詔書：五箇条の誓文 ／ 運動：民力休養運動"
+                ],
+                explanation: "日露戦後の社会不安や個人主義・社会主義の広がりを抑えるため、1908年に「戊申詔書」を発布し、町村財政の立て直しや部落有林野の統一・神社合祀などを進める「地方改良運動」を展開しました！"
+            },
+            {
+                category: "5. 大逆事件（1910〜1911年）と工場法（1911年） (No.53)",
+                question: "第2次桂太郎内閣が社会主義運動に対して行った「ムチ」と「アメ」の政策の組み合わせとして正しいものはどれか？",
+                correctAnswer: "1910年の「大逆事件」で明治天皇暗殺計画を理由に幸徳秋水ら12名を死刑にする一方、1911年には日本初の労働者保護法である「工場法」を公布（1916年施行）した。",
+                dummyAnswers: [
+                    "1910年に普通選挙法を公布して労働者に参政権を与える一方、1911年に治安維持法を制定した。",
+                    "1910年に日本共産党を合法化する一方、1911年に国立銀行条例を廃止した。",
+                    "1910年に秩禄処分を実施する一方、1911年に五榜の掲示を撤廃した。"
+                ],
+                explanation: "第2次桂内閣は1910年（翌1911年1月処刑）の「大逆事件」で社会主義勢力を徹底弾圧（社会主義「冬の時代」）する一方、1911年に「工場法」を公布して労働環境改善にも着手しました！"
+            },
+            {
+                category: "6. 満洲経営の拠点（1906年） (No.53)",
+                question: "日露戦争後、ポーツマス条約で獲得した旅順・大連の租借地（関東州）および南満洲の鉄道・付属利権を経営するため、1906年に設立された2つの機関と初代満鉄総裁の組み合わせとして正しいものはどれか？",
+                correctAnswer: "行政・軍事機関：関東都督府 ／ 鉄道・経営会社：南満洲鉄道株式会社（満鉄） ／ 初代満鉄総裁：後藤新平",
+                dummyAnswers: [
+                    "行政・軍事機関：韓国統監府 ／ 鉄道・経営会社：東洋拓殖株式会社 ／ 初代総裁：伊藤博文",
+                    "行政・軍事機関：台湾総督府 ／ 鉄道・経営会社：日本郵船株式会社 ／ 初代総裁：岩崎弥太郎",
+                    "行政・軍事機関：開拓使 ／ 鉄道・経営会社：日本鉄道会社 ／ 初代総裁：黒田清隆"
+                ],
+                explanation: "1906年、関東州の統治と鉄道守備を担う「関東都督府」と、半官半民の国策会社「南満洲鉄道株式会社（満鉄）」が設立され、初代総裁に後藤新平が就任しました！"
+            },
+            {
+                category: "7. 日米関係の悪化①（満洲問題） (No.53)",
+                question: "日露戦争後、中国東北（満洲）の権益をめぐって日米関係が悪化した経緯に関する説明として、正しいものはどれか？",
+                correctAnswer: "1905年に米鉄道王ハリマンと桂太郎首相の間で結ばれた満鉄の日米共同経営案（桂・ハリマン覚書）を小村寿太郎の反対で日本側から破棄し、さらに1909年のアメリカの「満洲鉄道中立化案」も日露が拒否した。",
+                dummyAnswers: [
+                    "アメリカが関東州を武力占領したため、日本は日米和親条約を破棄して宣戦布告した。",
+                    "日本がアメリカの「門戸開放」宣言を受け入れて満鉄をアメリカ政府に無償譲渡した。",
+                    "桂・タフト協定によって日本は満洲から全面撤退し、代わりにハワイの統治権を獲得した。"
+                ],
+                explanation: "日露戦争に巨額の犠牲を払った小村寿太郎は、米鉄道王ハリマンとの共同経営案（桂・ハリマン覚書）を破棄させ、さらに1909年の米国務長官ノックスによる「満洲鉄道中立化案」も1910年に日露共同で拒否しました！"
+            },
+            {
+                category: "8. 日米関係の悪化②（日本人移民排斥問題） (No.53)",
+                question: "日露戦争後、アメリカ西海岸（特にカリフォルニア州サンフランシスコなど）で日米摩擦の原因となった社会問題は何か？",
+                correctAnswer: "1906年のサンフランシスコ市学務局による「日本人学童排斥事件（隔離問題）」など、日本人移民に対する排斥運動の高まり",
+                dummyAnswers: [
+                    "アメリカ政府による生糸・茶の輸入全面禁止と、日米修好通商条約の破棄",
+                    "日本人移民によるハワイ王国の建国と、パナマ運河の封鎖",
+                    "カリフォルニア州での日本軍駐留をめぐる日米軍事衝突"
+                ],
+                explanation: "日露戦争での日本の勝利による「黄禍論」の高まりや低賃金労働者への反発から、1906年にカリフォルニア州で日本人学童隔離事件などの排日運動が激化し、日米紳士協約（1907〜08）で移民自主制限を行うことになりました。"
+            },
+            {
+                category: "9. 日露の接近（日露協約の締結） (No.53)",
+                question: "アメリカの満洲進出を牽制するため、かつて戦火を交えた日本とロシアが接近し、1907年（第1次）から1916年（第4次）にかけて4次にわたり締結した協約の内容として正しいものはどれか？",
+                correctAnswer: "日露協約を結び、南満洲と韓国（のち朝鮮）を日本の勢力範囲、北満洲と外蒙古をロシアの勢力範囲とするなど、満洲・内蒙古における両国の勢力範囲を相互に承認・画定した。",
+                dummyAnswers: [
+                    "日露同盟を結び、イギリス・アメリカに対して共同で宣戦布告することを約束した。",
+                    "北緯50度以南の樺太と旅順・大連を再びロシアに返還することを約束した。",
+                    "シベリア鉄道と東海道本線を直通運転し、関税を完全に撤廃することを定めた。"
+                ],
+                explanation: "日本の南満洲・韓国権益とロシアの北満洲・外蒙古権益を互いに認め合う「第1次〜第4次日露協約（1907〜1916）」によって、戦後の日露は急速に接近しました！"
+            },
+            {
+                category: "10. 韓国保護国化への第一歩（1904年2月・8月） (No.53)",
+                question: "日露戦争開戦直後の1904年2月と8月に日本が韓国政府に締結させた2つの取り決めとその内容の組み合わせとして正しいものはどれか？",
+                correctAnswer: "日韓議定書（1904.2）：韓国内での日本軍の軍事行動の自由・軍事基地提供 ／ 第1次日韓協約（1904.8）：日本政府推薦の財政・外交顧問の採用",
+                dummyAnswers: [
+                    "日韓議定書（1904.2）：韓国の外交権接収と統監府設置 ／ 第1次日韓協約（1904.8）：韓国皇帝の退位と韓国軍解散",
+                    "日韓議定書（1904.2）：韓国の完全併合と朝鮮総督府設置 ／ 第1次日韓協約（1904.8）：土地調査事業の開始",
+                    "日韓議定書（1904.2）：朝鮮の自主独立の承認 ／ 第1次日韓協約（1904.8）：釜山・仁川・元山の3港開港"
+                ],
+                explanation: "1904年2月の「日韓議定書」で軍事行動の自由・基地収用権を確保し、同年8月の「第1次日韓協約」で財政顧問（目賀田種太郎）と外交顧問（アメリカ人スティーブンス）を送り込みました！"
+            },
+            {
+                category: "11. 史料読解：第1次日韓協約（1904年8月） (No.53)",
+                question: "次の史料（『日本外交文書』）は何という条約・協約の条文か？\n「一、韓国政府ハ日本政府ノ推薦スル日本人一名ヲ財務顧問トシテ韓国政府ニ傭聘（ようへい）シ、財務ニ関スル事項ハ総テ其意見ヲ詢ヒ施行スヘシ\n一、韓国政府ハ日本政府ノ推薦スル外国人一名ヲ外交顧問トシテ外部ニ傭聘シ、外交ニ関スル要務ハ総テ其意見ヲ詢ヒ施行スヘシ」",
+                correctAnswer: "第1次日韓協約（1904年8月）",
+                dummyAnswers: [
+                    "第2次日韓協約（韓国保護条約・1905年11月）",
+                    "第3次日韓協約（1907年7月）",
+                    "韓国併合に関する条約（1910年8月）"
+                ],
+                explanation: "「財務顧問（日本人一名）」「外交顧問（外国人一名）ヲ外部ニ傭聘（雇い入れる）」というキーワードから「第1次日韓協約（1904.8）」と即座に判別できます！"
+            },
+            {
+                category: "12. 韓国保護国化に対する米・英・露の事前承認（1905年） (No.53)",
+                question: "1905年11月に韓国を保護国化するにあたり、日本が事前にアメリカ・イギリス・ロシアの3ヵ国から韓国支配の承認を取り付けた3つの取り決めの組み合わせとして正しいものはどれか？",
+                correctAnswer: "アメリカ：桂・タフト協定（1905.7） ／ イギリス：第2次日英同盟協約（1905.8） ／ ロシア：ポーツマス条約（1905.9）",
+                dummyAnswers: [
+                    "アメリカ：高平・ルート協定（1908） ／ イギリス：第1次日英同盟協約（1902） ／ ロシア：下関条約（1895）",
+                    "アメリカ：石井・ランシング協定（1917） ／ イギリス：日英通商航海条約（1894） ／ ロシア：天津条約（1885）",
+                    "アメリカ：日米和親条約（1854） ／ イギリス：ワシントン海軍軍縮条約（1922） ／ ロシア：日露和親条約（1855）"
+                ],
+                explanation: "1905年7月「桂・タフト協定」（米のフィリピン支配と日本の韓国保護化を相互承認）、8月「第2次日英同盟協約」（英のインド防衛と日本の韓国保護化を承認）、9月「ポーツマス条約」（露が日本の韓国優越権を承認）の3段階の外交工作が超重要です！"
+            },
+            {
+                category: "13. 第2次日韓協約（韓国保護条約・1905年11月） (No.53)",
+                question: "1905年11月に締結された「第2次日韓協約（韓国保護条約）」によって日本が接収した韓国の権限と、漢城（京城）に設置された機関および初代統監の組み合わせとして正しいものはどれか？",
+                correctAnswer: "接収した権限：外交権 ／ 設置機関：統監府 ／ 初代統監：伊藤博文",
+                dummyAnswers: [
+                    "接収した権限：内政権と軍事権 ／ 設置機関：朝鮮総督府 ／ 初代総督：寺内正毅",
+                    "接収した権限：関税自主権と司法権 ／ 設置機関：関東都督府 ／ 初代都督：後藤新平",
+                    "接収した権限：徴税権と教育権 ／ 設置機関：台湾総督府 ／ 初代総督：樺山資紀"
+                ],
+                explanation: "第2次日韓協約（韓国保護条約）により韓国の「外交権」が接収され、京城に「統監府」が置かれて初代統監に伊藤博文が就任しました！"
+            },
+            {
+                category: "14. 史料読解：第2次日韓協約（1905年11月） (No.53)",
+                question: "次の史料（『日本外交文書』）は何という条約・協約の条文か？\n「第一条 日本国政府ハ、在東京外務省ニ依リ今後韓国ノ外国ニ対スル関係及事務ヲ監理指揮スヘク……\n第三条 日本国政府ハ、其代表者トシテ韓国皇帝陛下ノ闕下ニ一名ノ統監（レヂデントゼネラル）ヲ置ク、統監ハ専ラ外交ニ関スル事項ヲ管理スル為メ京城ニ駐在シ……」",
+                correctAnswer: "第2次日韓協約（韓国保護条約・1905年11月）",
+                dummyAnswers: [
+                    "第1次日韓協約（1904年8月）",
+                    "第3次日韓協約（1907年7月）",
+                    "日韓議定書（1904年2月）"
+                ],
+                explanation: "「在東京外務省ニ依リ今後韓国ノ外国ニ対スル関係及事務ヲ監理指揮（＝外交権接収）」「一名ノ統監（レヂデントゼネラル）ヲ置ク」とあるので「第2次日韓協約（1905.11）」です！"
+            },
+            {
+                category: "15. ハーグ密使事件と第3次日韓協約（1907年） (No.53)",
+                question: "1907年6月、韓国皇帝高宗がオランダで開かれた第2回万国平和会議に密使を派遣して日本の保護国化の不当性を訴えた「ハーグ密使事件」を機に、日本が1907年7月に結ばせた「第3次日韓協約」の内容と、それに対する韓国民衆の抵抗運動の組み合わせとして正しいものはどれか？",
+                correctAnswer: "協約内容：韓国の内政権掌握（法令制定・重要行政処分の統監承認、日本人官吏の任用）および韓国軍隊の解散 ／ 抵抗運動：義兵運動の激化",
+                dummyAnswers: [
+                    "協約内容：韓国の外交権のみの接収と財政顧問の派遣 ／ 抵抗運動：甲午農民戦争（東学党の乱）",
+                    "協約内容：韓国皇帝の日本移住とハングル使用の全面禁止 ／ 抵抗運動：三・一独立運動",
+                    "協約内容：釜山・仁川の開港と日本人居留地の設置 ／ 抵抗運動：壬午軍乱"
+                ],
+                explanation: "ハーグ密使事件（1907.6）を機に日本は高宗を譲位させ、「第3次日韓協約（1907.7）」で韓国の内政権を掌握するとともに韓国軍を解散させました。解散された兵士らが合流して「義兵運動（反日武装闘争）」が全国に激化しました！"
+            },
+            {
+                category: "16. 史料読解：第3次日韓協約と韓国併合条約 (No.53)",
+                question: "次の①・②の史料（『日本外交文書』）の条約名の組み合わせとして正しいものはどれか？\n①「第一条 韓国政府ハ施政改善ニ関シ統監ノ指導ヲ受クルコト／第二条 韓国政府ノ法令ノ制定及重要ナル行政上ノ処分ハ予メ統監ノ承認ヲ経ルコト」\n②「第一条 韓国皇帝陛下ハ韓国全部ニ関スル一切ノ統治権ヲ完全且永久ニ日本国皇帝陛下ニ譲与ス」",
+                correctAnswer: "①：第3次日韓協約（1907年7月） ／ ②：韓国併合に関する条約（1910年8月）",
+                dummyAnswers: [
+                    "①：第2次日韓協約（1905年11月） ／ ②：第3次日韓協約（1907年7月）",
+                    "①：第1次日韓協約（1904年8月） ／ ②：第2次日韓協約（1905年11月）",
+                    "①：日韓議定書（1904年2月） ／ ②：日朝修好条規（1876年2月）"
+                ],
+                explanation: "①の「施政改善ニ関シ統監ノ指導」「法令ノ制定及重要ナル行政上ノ処分ハ予メ統監ノ承認」は内政権掌握を示す第3次日韓協約、②の「一切ノ統治権ヲ完全且永久ニ日本国皇帝陛下ニ譲与ス」は韓国併合条約です！"
+            },
+            {
+                category: "17. 伊藤博文暗殺事件（1909年）と韓国併合（1910年） (No.53)",
+                question: "1909年10月、前韓国統監の伊藤博文がハルビン駅頭で韓国の独立運動家に射殺された事件の実行者と、1910年8月の韓国併合後に設置された統治機関および初代総督の組み合わせとして正しいものはどれか？",
+                correctAnswer: "実行者：安重根（アンジュングン） ／ 設置機関：朝鮮総督府（1910.9） ／ 初代総督：寺内正毅（てらうちまさたけ）",
+                dummyAnswers: [
+                    "実行者：金玉均（キムオクキュン） ／ 設置機関：韓国統監府 ／ 初代統監：山県有朋",
+                    "実行者：全琫準（チョンボンジュン） ／ 設置機関：関東都督府 ／ 初代総督：桂太郎",
+                    "実行者：李鴻章（りこうしょう） ／ 設置機関：台湾総督府 ／ 初代総督：乃木希典"
+                ],
+                explanation: "1909年10月にハルビン駅で「安重根」が伊藤博文を暗殺すると、日本政府は武力併合を急ぎ、1910年8月に韓国併合条約を調印、国号を「朝鮮」と改め、9月に「朝鮮総督府」（初代総督＝寺内正毅陸相）を設置しました！"
+            },
+            {
+                category: "18. 朝鮮総督府の統治体制（武断政治） (No.53)",
+                question: "1910年の韓国併合後に設置された「朝鮮総督府」の権限と初期の統治方式に関する説明として、誤っているものはどれか？",
+                correctAnswer: "朝鮮総督には文官（衆議院議員）のみが任命され、朝鮮人による普通選挙議会が直ちに開設された。",
+                dummyAnswers: [
+                    "朝鮮総督は天皇に直属し、行政・立法・司法の三権および軍の統帥権まで握る強大な権限を持っていた。",
+                    "総督には現役の陸海軍大将が任命され、憲兵が一般警察の任務も兼ねる「憲兵政治（武断政治）」が敷かれた。",
+                    "朝鮮の人々の言論・出版・集会・結社の自由は厳しく制限され、学校教育でも日本語教育（同化教育）が強制された。"
+                ],
+                explanation: "朝鮮総督には陸海軍大将が任命され（1919年の制度改正まで武官専任）、憲兵警察制度による厳しい「憲兵政治（武断政治）」が行われました！"
+            },
+            {
+                category: "19. 併合後の朝鮮経済政策（土地調査事業・東洋拓殖会社） (No.53)",
+                question: "朝鮮総督府が1910〜1918年にかけて実施し、近代的土地所有権の確定を名目としながら、複雑な慣習法上の耕作権（賭地権など）や国有地・王室有地・共有地を総督府や日本人地主に集積させる結果となった事業と、1908年に設立された国策会社の組み合わせとして正しいものはどれか？",
+                correctAnswer: "事業：土地調査事業 ／ 国策会社：東洋拓殖会社（東拓）",
+                dummyAnswers: [
+                    "事業：地租改正事業 ／ 国策会社：南満洲鉄道株式会社（満鉄）",
+                    "事業：太閤検地事業 ／ 国策会社：第一国立銀行",
+                    "事業：産米増殖計画 ／ 国策会社：台湾銀行"
+                ],
+                explanation: "「土地調査事業」と「東洋拓殖会社（1908設立）」により多くの朝鮮農民が土地を失い、プリントのグラフが示す通り1909年に692人（約5.2万町）だった日本人地主は1915年には6969人（約20.5万町）へと10倍近くに激増しました！"
+            },
+            {
+                category: "20. プリントNo.53 グラフ読解（日本人地主の急増） (No.53)",
+                question: "プリントNo.53に掲載されている「朝鮮における日本人地主数と所有地面積（1909〜1915年）」の表・グラフから読み取れる事実として、正しいものはどれか？",
+                correctAnswer: "1909年から1915年のわずか6年間で、日本人地主数は約10倍（692人→6,969人）に急増し、所有地面積も約5.2万町から約20.5万町へと約4倍に拡大した。",
+                dummyAnswers: [
+                    "1910年の韓国併合を機に日本人地主数は激減し、1915年にはほぼゼロになった。",
+                    "日本人地主の所有地の95%以上は都市部の工場用地であり、田畑はほとんど含まれていなかった。",
+                    "東洋拓殖会社が解散されたため、1912年以降は日本人による土地取得が全面禁止された。"
+                ],
+                explanation: "資料（三和良一『近現代日本経済史要覧』）の通り、韓国併合（1910）と土地調査令（1912）を境に日本人地主数と所有田畑面積（約80%が田畑）が急激に増加しました！"
+            },
+            {
+                category: "21. 1910年（明治43年）の重要出来事まとめ (No.53)",
+                question: "次のうち、すべて「1910年（明治43年）」に起こった出来事だけで構成されている組み合わせはどれか？",
+                correctAnswer: "大逆事件の検挙開始 ・ 韓国併合条約調印 ・ 朝鮮総督府設置 ・ アメリカの満洲鉄道中立化案の拒否",
+                dummyAnswers: [
+                    "鉄道国有法公布 ・ 関東都督府設置 ・ 南満洲鉄道株式会社設立 ・ 日本社会党結成",
+                    "ポーツマス条約調印 ・ 日比谷焼き打ち事件 ・ 桂・タフト協定 ・ 第2次日韓協約",
+                    "ハーグ密使事件 ・ 第3次日韓協約 ・ 帝国国防方針策定 ・ 第1次日露協約"
+                ],
+                explanation: "1910年（明治43年）の出来事セット：①満鉄中立化案拒否（1月）、②大逆事件検挙開始（5月）、③韓国併合条約調印（8月）、④朝鮮総督府設置（9月）はすべて同じ年です！"
+            },
+            {
+                category: "22. プリントNo.53 総合年代順まとめ (No.53)",
+                question: "プリントNo.53「桂園時代・韓国併合」の主要な出来事を古い順（年代順）に正しく並べ替えたものはどれか？\nア：第2次日韓協約（韓国保護条約）の調印と統監府の設置\nイ：鉄道国有法の制定と南満洲鉄道株式会社（満鉄）の設立\nウ：ハーグ密使事件と第3次日韓協約の調印\nエ：大逆事件の発生と韓国併合条約の調印",
+                correctAnswer: "ア（1905.11） → イ（1906） → ウ（1907） → エ（1910）",
+                dummyAnswers: [
+                    "イ（1906） → ア（1905.11） → ウ（1907） → エ（1910）",
+                    "ア（1905.11） → ウ（1907） → イ（1906） → エ（1910）",
+                    "ア（1905.11） → イ（1906） → エ（1910） → ウ（1907）"
+                ],
+                explanation: "全22問お疲れさまでした！1905年11月第2次日韓協約（統監府） → 1906年鉄道国有法・満鉄設立 → 1907年ハーグ密使事件・第3次日韓協約・第1次日露協約 → 1908年戊申詔書・東洋拓殖会社 → 1909年伊藤博文暗殺 → 1910年大逆事件・韓国併合・朝鮮総督府という流れを完璧にマスターしました！"
+            }
+        ];
+
+        // State variables
+        let quizData = [];
+        let currentQuestionIdx = 0;
+        let score = 0;
+        let correctNum = 0;
+        let combo = 0;
+        let isAnswered = false;
+
+        const startScreen = document.getElementById('start-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const mnemonicsModal = document.getElementById('mnemonics-modal');
+
+        // Fisher-Yates Shuffle Utility
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // Initialize and randomize quiz questions & options
+        function prepareQuizData() {
+            const shuffledQuestions = shuffleArray(rawQuizData);
+            
+            quizData = shuffledQuestions.map(q => {
+                const allOptions = [q.correctAnswer, ...q.dummyAnswers];
+                const shuffledOptions = shuffleArray(allOptions);
+                const correctIndex = shuffledOptions.indexOf(q.correctAnswer);
+
+                return {
+                    category: q.category,
+                    question: q.question,
+                    options: shuffledOptions,
+                    answer: correctIndex,
+                    explanation: q.explanation
+                };
+            });
+        }
+
+        function startQuiz() {
+            sound.init();
+            prepareQuizData();
+
+            currentQuestionIdx = 0;
+            score = 0;
+            correctNum = 0;
+            combo = 0;
+            isAnswered = false;
+
+            startScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+
+            updateScoreDisplay();
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            isAnswered = false;
+            const q = quizData[currentQuestionIdx];
+
+            // Progress bar
+            const progressPct = ((currentQuestionIdx + 1) / quizData.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPct}%`;
+            document.getElementById('question-number').textContent = `Q.${currentQuestionIdx + 1} / ${quizData.length}`;
+            document.getElementById('question-category').textContent = q.category;
+            document.getElementById('question-text').textContent = q.question;
+
+            // Reset explanation & next button
+            document.getElementById('explanation-card').classList.add('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+
+            // Generate shuffled option buttons
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+
+            q.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left p-3.5 md:p-4 rounded-2xl border-2 border-gray-200 bg-white hover:bg-indigo-50 hover:border-indigo-300 transition-all flex items-center justify-between group shadow-sm';
+                btn.onclick = () => checkAnswer(idx);
+
+                btn.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-full bg-indigo-100 text-indigo-800 group-hover:bg-indigo-800 group-hover:text-white font-bold text-xs flex items-center justify-center shrink-0 transition-colors">
+                            ${idx + 1}
+                        </span>
+                        <span class="text-xs md:text-sm font-bold text-gray-800 leading-snug">${optText}</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-gray-300 group-hover:text-indigo-800 transition-colors ml-2 shrink-0"></i>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedIndex) {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const q = quizData[currentQuestionIdx];
+            const isCorrect = (selectedIndex === q.answer);
+            const buttons = document.getElementById('options-container').querySelectorAll('button');
+
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-indigo-50', 'hover:border-indigo-300');
+
+                if (idx === q.answer) {
+                    btn.classList.add('bg-green-100', 'border-green-500', 'text-green-900');
+                    const badge = btn.querySelector('span');
+                    badge.className = 'w-7 h-7 rounded-full bg-green-500 text-white font-bold text-xs flex items-center justify-center shrink-0';
+                    badge.innerHTML = '<i class="fa-solid fa-check"></i>';
+                } else if (idx === selectedIndex && !isCorrect) {
+                    btn.classList.add('bg-red-100', 'border-red-400', 'text-red-900');
+                    const badge = btn.querySelector('span');
+                    badge.className = 'w-7 h-7 rounded-full bg-red-500 text-white font-bold text-xs flex items-center justify-center shrink-0';
+                    badge.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                }
+            });
+
+            const explanationCard = document.getElementById('explanation-card');
+            const resultIcon = document.getElementById('result-icon');
+            const resultText = document.getElementById('result-text');
+            const explanationText = document.getElementById('explanation-text');
+
+            if (isCorrect) {
+                sound.playCorrect();
+                score += 100 / quizData.length;
+                correctNum++;
+                combo++;
+
+                resultIcon.className = 'fa-solid fa-circle-check text-green-400 text-xl';
+                resultText.textContent = '正解！素晴らしい！';
+                resultText.className = 'font-extrabold text-sm md:text-base text-green-300';
+            } else {
+                sound.playWrong();
+                combo = 0;
+
+                resultIcon.className = 'fa-solid fa-circle-xmark text-red-400 text-xl';
+                resultText.textContent = `不正解... 正解は「${q.options[q.answer]}」`;
+                resultText.className = 'font-extrabold text-sm md:text-base text-red-300';
+            }
+
+            explanationText.textContent = q.explanation;
+            explanationCard.classList.remove('hidden');
+
+            updateScoreDisplay();
+            document.getElementById('next-btn').classList.remove('hidden');
+        }
+
+        function updateScoreDisplay() {
+            document.getElementById('current-score').textContent = Math.round(score);
+            const comboBadge = document.getElementById('combo-badge');
+            if (combo > 1) {
+                document.getElementById('combo-count').textContent = combo;
+                comboBadge.classList.remove('hidden');
+            } else {
+                comboBadge.classList.add('hidden');
+            }
+        }
+
+        function nextQuestion() {
+            currentQuestionIdx++;
+            if (currentQuestionIdx < quizData.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            sound.playFinish();
+            quizScreen.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+
+            const finalScoreVal = Math.round(score);
+            document.getElementById('final-score').textContent = finalScoreVal;
+            document.getElementById('correct-count-text').textContent = `${quizData.length}問中 ${correctNum}問 正解`;
+
+            const rankEl = document.getElementById('result-rank');
+            const commentEl = document.getElementById('result-comment');
+            const badgeEl = document.getElementById('result-badge');
+
+            if (finalScoreVal === 100) {
+                rankEl.textContent = '🏆 SSSランク：桂園時代・韓国併合 完全マスター！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-amber-100 text-amber-500 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-crown"></i>';
+                commentEl.innerHTML = 'パーフェクト達成！桂園時代の内政・満洲経営・日米摩擦と日露協約・第1次〜第3次日韓協約から韓国併合・朝鮮総督府の統治まで完全にマスターしました！';
+            } else if (finalScoreVal >= 80) {
+                rankEl.textContent = '🥇 Sランク：合格点達成！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-indigo-100 text-indigo-700 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-award"></i>';
+                commentEl.innerHTML = '素晴らしい成績です！日韓協約の条文史料や満洲経営・桂園時代の重要政策もしっかり整理できています！';
+            } else if (finalScoreVal >= 60) {
+                rankEl.textContent = '🥈 Aランク：あと一歩！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-blue-100 text-blue-600 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-medal"></i>';
+                commentEl.innerHTML = '基本はバッチリです！下の「プリント53要点まとめ」ボタンから、第1次〜第3次日韓協約の違いや1910年前後の出来事を再確認しましょう！';
+            } else {
+                rankEl.textContent = '🥉 Bランク：復習しよう！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-slate-100 text-slate-500 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-book-open"></i>';
+                commentEl.innerHTML = 'まずは下の「プリント53要点まとめ」を開いて、桂園時代の政策と韓国併合までのステップを順番にチェックしよう！';
+            }
+        }
+
+        function toggleMnemonicsModal() {
+            mnemonicsModal.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>
